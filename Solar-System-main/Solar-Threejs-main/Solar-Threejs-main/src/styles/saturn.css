@@ -1,0 +1,336 @@
+/* ============================================
+   SATURN PAGE STYLES
+   Hybrid Sketchfab + Three.js Experience
+   ============================================ */
+
+/* ===== SATURN HERO (SKETCHFAB EMBED) ===== */
+.saturn-hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sketchfab-embed-wrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.sketchfab-embed-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Hero Overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-title {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  font-size: clamp(9rem, 21vw, 31rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  color: #ffffff;
+  opacity: 0.1;
+
+  z-index: 0;              /* BELOW canvas */
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+
+.hero-subtitle {
+  font-size: 24px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin: 16px 0 0 0;
+  opacity: 0.9;
+  animation: fadeInSubtitle 2s ease-out 0.5s both;
+}
+
+/* Bottom fade for transition */
+.hero-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(to bottom, transparent, #000000);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ===== TRANSITION SECTION ===== */
+.saturn-transition {
+  position: relative;
+  width: 100vw;
+  height: 30vh;
+  background: linear-gradient(to bottom, #000000, #0a0a15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.transition-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.scroll-indicator {
+  position: relative;
+  width: 2px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.scroll-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.scroll-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: #6dd5ed;
+  border-radius: 50%;
+  animation: scrollDotMove 2s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(109, 213, 237, 0.5);
+}
+
+.transition-text {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  animation: fadeInOut 3s ease-in-out infinite;
+}
+
+/* ===== THREE.JS SCENE CONTAINER ===== */
+.saturn-scene-container {
+  position: relative;
+  width: 100vw;
+  height: 300vh; /* Extended height for scroll storytelling */
+  background: #0a0a15;
+}
+
+.saturn-canvas-wrapper {
+  position: sticky;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ===== INFO PANELS ===== */
+.info-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  max-width: 600px;
+  width: 90%;
+  padding: 40px;
+  background: rgba(10, 15, 30, 0.95);
+  border: 1px solid rgba(109, 213, 237, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-panel.active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+}
+
+.panel-content h2 {
+  font-size: 36px;
+  font-weight: 300;
+  letter-spacing: 4px;
+  margin: 0 0 30px 0;
+  color: #6dd5ed;
+  text-transform: uppercase;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.data-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-label {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.data-value {
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+}
+
+.panel-description {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 24px 0 0 0;
+}
+
+/* Moons List Specific */
+.moons-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.moon-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  border-left: 3px solid #6dd5ed;
+}
+
+.moon-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.moon-description {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInTitle {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInSubtitle {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scrollDotMove {
+  0%, 100% {
+    top: 0;
+    opacity: 1;
+  }
+  50% {
+    top: calc(100% - 6px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 56px;
+    letter-spacing: 12px;
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+
+  .panel-content h2 {
+    font-size: 28px;
+  }
+
+  .info-panel {
+    padding: 24px;
+    width: 95%;
+  }
+}
+
+.saturn-canvas-container,
+.saturn-canvas-wrapper,
+canvas {
+  position: relative;
+  z-index: 2;
+}
+
+.saturn-header,
+.saturn-instructions,
+.info-panel {
+  position: relative;
+  z-index: 10;
+}
